@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-9" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Introdução ao DOM</title>
+    <style>
+      body {
+        background: rgb(5, 50, 146);
+        font: normal 20px "Arial";
+        color: white;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Iniciando estudos com DOM</h1>
+    <p>Olá, aqui vai o resultado</p>
+    <div id="msg">Clique em mim</div>
+    <button class="button">Botão</button>
+    <p>Aprendendo a usar o <strong>DOM</strong> em JavaScript</p>
+    <script>
+      window.document.write(window.document.URL, "</br>");
+      window.document.write(window.document.title, "</br>");
+      window.document.write(window.navigator.appName, "</br>");
+      window.document.write(window.document.characterSet, "</br>");
+
+      var p1 = window.document.getElementsByTagName("p")[1];
+      window.document.write(p1.innerHTML);
+
+      var corpo = window.document.body;
+      corpo.style.color = "black";
+      corpo.style.fontStyle = "italic";
+
+      var id = window.document.getElementById("msg");
+      id.style.background = "gray";
+      id.innerText = "Estou aguardando...";
+
+      var b = window.document.querySelector("button.button");
+      b.style.background = "green";
+      b.style.padding = "30px";
+      b.style.borderRadius = "10px";
+      b.style.margin = "10px";
+      b.style.font = "bold 24px Arial";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modelo de exercício</title>
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: rgb(11, 108, 140);
+            font: normal 18pt Arial;
+        }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin: 40px;
+        }
+
+        section {
+            width: 70vw;
+            height: 300px;
+            margin: auto;
+            padding: 20px 10px;
+            background-color: white;
+            border-radius: 10px;
+
+            input[type="Number"] {
+                margin-bottom: 20px;
+                height: 24px;
+            }
+
+            input[type="Button"] {
+                padding: 10px;
+                background-color: lightgray;
+                border-radius: 10px;
+            }
+
+            p {
+                border: 1px solid black;
+                margin-top: 30px;
+                padding: 10px;
+                flex-direction: row;
+
+                span {
+                    display: none;
+                }
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Vamos contar</h1>
+    <section>
+        <label for="inicio">Inicio: </label>
+        <input type="number" name="inicio" id="inicio" /><br />
+        <label for="fim">Fim: </label>
+        <input type="number" name="fim" id="fim" /><br />
+        <input type="button" value="Contar" onclick="Contar()" />
+        <p class="lista"><span class="span">Contando: </span><br /></p>
+    </section>
+
+    <script>
+        var n1 = document.querySelector("input#inicio")
+        var n2 = document.querySelector("input#fim")
+        var p = document.querySelector("p.lista")
+        var span = document.querySelector("span.span")
+
+        function Contar() {
+
+            var inicio = parseInt(n1.value)
+            var fim = parseInt(n2.value)
+
+            while (inicio <= fim) {
+                span.style.display = 'block'
+                p.innerHTML += inicio
+                inicio++
+            }
+
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modelo de exercício</title>
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: rgb(11, 108, 140);
+        font: normal 18pt Arial;
+      }
+
+      h1 {
+        text-align: center;
+        color: white;
+        margin: 40px;
+      }
+
+      section {
+        width: 70vw;
+        margin: auto;
+        padding: 20px 10px;
+        background-color: white;
+        border-radius: 10px;
+
+        div {
+            text-align: center;
+        }
+
+        input[type="Number"] {
+          margin-bottom: 20px;
+          height: 24px;
+        }
+
+        input[type="Button"] {
+          padding: 10px;
+          background-color: rgba(211, 211, 211, 0.557);
+          border-radius: 5px;
+        }
+
+        p {
+          margin-top: 30px;
+          padding: 10px;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Tabuada</h1>
+    <section>
+      <div>
+          <label for="num">Número: </label>
+          <input type="number" name="num" id="num" />
+          <input type="button" value="Gerar tabuada" onclick="Tabuada()" />
+      </div>
+      <p class="lista"></p>
+    </section>
+
+    <script>
+      function Tabuada() {
+        var n = document.querySelector("input#num");
+        var p = document.querySelector("p.lista");
+        var num = parseInt(n.value);
+        var num2 = 1;
+
+        while (num2 <= 10) {
+          p.innerHTML += `${num} * ${num2} = ${num * num2}</br>`;
+          num2++;
+        }
+      }
+    </script>
+  </body>
+</html>
